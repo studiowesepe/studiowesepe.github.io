@@ -1,0 +1,81 @@
+/* Studio Wesepe – één stylesheet voor alle pagina's */
+:root{
+  --oranje:#e8641c;
+  --oranje-donker:#b9470b;
+  --groen:#3f8f3a;
+  --groen-licht:#e3f1dc;
+  --creme:#fff8ef;
+  --kaart:#ffffff;
+  --tekst:#2b2b2b;
+  --grijs:#6b6b6b;
+  --rand:#f0dcc6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--tekst);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--oranje-donker)}
+a:hover{color:var(--oranje)}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* kop */
+.kop{background:var(--kaart);border-bottom:3px solid var(--groen-licht)}
+.kop .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.merk{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tekst);font-weight:700;font-size:1.1rem}
+.merk .blad{width:30px;height:30px;border-radius:50%;background:var(--groen);display:grid;place-items:center;color:#fff;font-size:16px}
+.kop nav a{margin-left:14px;text-decoration:none;font-weight:600;color:var(--grijs)}
+.kop nav a:first-child{margin-left:0}
+.kop nav a:hover{color:var(--oranje)}
+
+main{padding:28px 0 48px}
+h1{color:var(--oranje);line-height:1.2;margin:0 0 .4em;font-size:clamp(1.7rem,6vw,2.4rem)}
+h2{line-height:1.25;margin:2em 0 .5em;font-size:1.3rem}
+h3{margin:1.4em 0 .3em;font-size:1.05rem}
+.intro{font-size:1.12rem}
+.klein{color:var(--grijs);font-size:.9rem}
+
+/* app-kaart op de voorpagina */
+.appkaart{display:flex;gap:18px;align-items:center;background:var(--kaart);border:2px solid var(--rand);border-radius:22px;padding:18px;text-decoration:none;color:var(--tekst);box-shadow:0 4px 0 var(--rand);transition:transform .15s}
+.appkaart:hover{transform:translateY(-2px);color:var(--tekst)}
+.appkaart img{width:88px;height:88px;border-radius:20px;flex:none}
+.appkaart h3{margin:0 0 4px;color:var(--oranje);font-size:1.2rem}
+.appkaart p{margin:0}
+.appkaart .meer{display:inline-block;margin-top:8px;font-weight:700;color:var(--groen)}
+
+/* app-pagina */
+.banner{border-radius:20px;margin:0 0 20px;border:2px solid var(--rand)}
+.apptitel{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.apptitel img{width:76px;height:76px;border-radius:18px;flex:none}
+.apptitel h1{margin:0}
+.apptitel p{margin:2px 0 0;color:var(--grijs)}
+
+.knoppen{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.knop{display:inline-block;background:var(--oranje);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 3px 0 var(--oranje-donker)}
+.knop:hover{color:#fff;background:var(--oranje-donker)}
+.knop.licht{background:var(--groen-licht);color:var(--groen);box-shadow:0 3px 0 #c5e0b9}
+.knop.uit{background:#eee;color:#888;box-shadow:none;cursor:default}
+
+.vakken{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0}
+.vak{background:var(--kaart);border:2px solid var(--rand);border-radius:18px;padding:14px 16px}
+.vak h3{margin:0 0 6px;color:var(--groen)}
+.vak ul{margin:0;padding-left:1.1em}
+.vak li{margin:.2em 0}
+
+/* screenshots: veegbaar op de telefoon, binnen de pagina */
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:0 0 46%;max-width:200px;scroll-snap-align:start}
+.shots img{border-radius:16px;border:2px solid var(--rand)}
+.shots figcaption{font-size:.85rem;color:var(--grijs);text-align:center;margin-top:4px}
+
+.let-op{background:var(--groen-licht);border-radius:16px;padding:12px 16px}
+
+/* voet */
+.voet{border-top:3px solid var(--groen-licht);background:var(--kaart);font-size:.92rem;color:var(--grijs)}
+.voet .wrap{padding-top:20px;padding-bottom:28px}
+.voet p{margin:.4em 0}
+
+@media (max-width:420px){
+  .appkaart{flex-direction:column;align-items:flex-start}
+  .kop nav a{margin-left:10px}
+}
