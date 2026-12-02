@@ -9,6 +9,7 @@
   --tekst:#2b2b2b;
   --grijs:#6b6b6b;
   --rand:#f0dcc6;
+  --ease-out:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -36,15 +37,14 @@ h3{margin:1.4em 0 .3em;font-size:1.05rem}
 .klein{color:var(--grijs);font-size:.9rem}
 
 /* app-kaart op de voorpagina */
-.appkaart{display:flex;gap:18px;align-items:center;background:var(--kaart);border:2px solid var(--rand);border-radius:22px;padding:18px;text-decoration:none;color:var(--tekst);box-shadow:0 4px 0 var(--rand);transition:transform .15s}
-.appkaart:hover{transform:translateY(-2px);color:var(--tekst)}
+.appkaart{display:flex;gap:18px;align-items:center;background:var(--kaart);border:2px solid var(--rand);border-radius:22px;padding:18px;text-decoration:none;color:var(--tekst);box-shadow:0 4px 0 var(--rand);transition:transform 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
+.appkaart:hover{color:var(--tekst)}
 .appkaart img{width:88px;height:88px;border-radius:20px;flex:none}
 .appkaart h3{margin:0 0 4px;color:var(--oranje);font-size:1.2rem}
 .appkaart p{margin:0}
 .appkaart .meer{display:inline-block;margin-top:8px;font-weight:700;color:var(--groen)}
 
 /* app-pagina */
-.banner{border-radius:20px;margin:0 0 20px;border:2px solid var(--rand)}
 .apptitel{display:flex;gap:16px;align-items:center;margin-bottom:12px}
 .apptitel img{width:76px;height:76px;border-radius:18px;flex:none}
 .apptitel h1{margin:0}
@@ -52,7 +52,8 @@ h3{margin:1.4em 0 .3em;font-size:1.05rem}
 
 .knoppen{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
 .knop{display:inline-block;background:var(--oranje);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 3px 0 var(--oranje-donker)}
-.knop:hover{color:#fff;background:var(--oranje-donker)}
+.knop{transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+.knop:hover{color:#fff}
 .knop.licht{background:var(--groen-licht);color:var(--groen);box-shadow:0 3px 0 #c5e0b9}
 .knop.uit{background:#eee;color:#888;box-shadow:none;cursor:default}
 
@@ -65,7 +66,7 @@ h3{margin:1.4em 0 .3em;font-size:1.05rem}
 /* screenshots: veegbaar op de telefoon, binnen de pagina */
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px;-webkit-overflow-scrolling:touch}
 .shots figure{margin:0;flex:0 0 46%;max-width:200px;scroll-snap-align:start}
-.shots img{border-radius:16px;border:2px solid var(--rand)}
+.shots img{border-radius:16px;border:2px solid var(--rand);box-shadow:0 6px 18px -10px rgba(120,60,10,.35)}
 .shots figcaption{font-size:.85rem;color:var(--grijs);text-align:center;margin-top:4px}
 
 .let-op{background:var(--groen-licht);border-radius:16px;padding:12px 16px}
@@ -78,4 +79,22 @@ h3{margin:1.4em 0 .3em;font-size:1.05rem}
 @media (max-width:420px){
   .appkaart{flex-direction:column;align-items:flex-start}
   .kop nav a{margin-left:10px}
+}
+
+/* afwerking: rustige beweging, alleen waar het iets toevoegt */
+a,button{-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--oranje);outline-offset:3px;border-radius:6px}
+.knop:focus-visible,.appkaart:focus-visible{border-radius:inherit}
+.knop:active:not(.uit){transform:scale(.97)}
+.appkaart:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){
+  .knop:not(.uit):hover{background-color:var(--oranje-donker)}
+  .knop.licht:hover{background-color:#d6ebcb;color:var(--groen)}
+  .appkaart:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--rand)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .knop:active,.appkaart:active{transform:none}
 }
